@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <radialGradient id="wwBg" cx="50%" cy="46%" r="74%">
+      <stop offset="0%" stop-color="#1b1a1f" />
+      <stop offset="55%" stop-color="#0e0e11" />
+      <stop offset="100%" stop-color="#070709" />
+    </radialGradient>
+    <radialGradient id="wwGlow" cx="68%" cy="38%" r="45%">
+      <stop offset="0%" stop-color="#d4a853" stop-opacity="0.16" />
+      <stop offset="50%" stop-color="#d4a853" stop-opacity="0.03" />
+      <stop offset="100%" stop-color="#d4a853" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="routeGold" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b6928" stop-opacity="0.2" />
+      <stop offset="45%" stop-color="#d4a853" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#f7e2b0" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="routeSubtle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e5e4df" stop-opacity="0.06" />
+      <stop offset="50%" stop-color="#e5e4df" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#e5e4df" stop-opacity="0.05" />
+    </linearGradient>
+    <linearGradient id="seatFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#222228" />
+      <stop offset="100%" stop-color="#121216" />
+    </linearGradient>
+    <linearGradient id="seatActive" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0d494" />
+      <stop offset="100%" stop-color="#b88933" />
+    </linearGradient>
+    <filter id="nodeGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="wwGrain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.04" />
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#wwBg)" />
+  <rect width="1600" height="900" fill="url(#wwGlow)" />
+
+  <!-- Subtle topographic contour arcs -->
+  <g fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1">
+    <path d="M-80 760 C 280 540, 620 820, 1080 500 C 1320 330, 1480 280, 1680 240" />
+    <path d="M-80 680 C 310 470, 660 730, 1110 420 C 1340 265, 1500 220, 1680 185" />
+    <path d="M-80 600 C 340 400, 700 640, 1140 340 C 1360 200, 1520 160, 1680 130" />
+    <path d="M-80 840 C 250 610, 580 890, 1050 580 C 1300 410, 1460 360, 1680 310" />
+  </g>
+
+  <!-- Faint architectural grid -->
+  <g stroke="rgba(255,255,255,0.032)" stroke-width="1">
+    <line x1="200" y1="0" x2="200" y2="900" />
+    <line x1="500" y1="0" x2="500" y2="900" />
+    <line x1="800" y1="0" x2="800" y2="900" />
+    <line x1="1100" y1="0" x2="1100" y2="900" />
+    <line x1="1400" y1="0" x2="1400" y2="900" />
+    <line x1="0" y1="225" x2="1600" y2="225" />
+    <line x1="0" y1="450" x2="1600" y2="450" />
+    <line x1="0" y1="675" x2="1600" y2="675" />
+  </g>
+
+  <!-- Abstract Seat Map Card Frame (Left-Center Editorial Composition) -->
+  <g transform="translate(190, 210)">
+    <rect x="0" y="0" width="430" height="480" rx="28" fill="rgba(16,16,20,0.78)" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" />
+    <rect x="18" y="18" width="394" height="444" rx="18" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1" />
+    <!-- Subtle aisle divider -->
+    <line x1="215" y1="74" x2="215" y2="410" stroke="rgba(212,168,83,0.16)" stroke-width="1" stroke-dasharray="5 8" />
+
+    <!-- Rows of minimalist seat blocks (2 + aisle + 2) -->
+    <!-- Row 1 -->
+    <rect x="52" y="84" width="60" height="52" rx="10" fill="url(#seatFill)" stroke="rgba(255,255,255,0.1)" />
+    <rect x="128" y="84" width="60" height="52" rx="10" fill="url(#seatFill)" stroke="rgba(255,255,255,0.1)" />
+    <rect x="242" y="84" width="60" height="52" rx="10" fill="url(#seatActive)" filter="url(#nodeGlow)" />
+    <rect x="318" y="84" width="60" height="52" rx="10" fill="url(#seatFill)" stroke="rgba(255,255,255,0.1)" />
+
+    <!-- Row 2 -->
+    <rect x="52" y="160" width="60" height="52" rx="10" fill="url(#seatFill)" stroke="rgba(255,255,255,0.1)" />
+    <rect x="128" y="160" width="60" height="52" rx="10" fill="rgba(212,168,83,0.18)" stroke="rgba(212,168,83,0.55)" />
+    <rect x="242" y="160" width="60" height="52" rx="10" fill="url(#seatFill)" stroke="rgba(255,255,255,0.1)" />
+    <rect x="318" y="160" width="60" height="52" rx="10" fill="url(#seatActive)" filter="url(#nodeGlow)" />
+
+    <!-- Row 3 -->
+    <rect x="52" y="236" width="60" height="52" rx="10" fill="url(#seatFill)" stroke="rgba(255,255,255,0.1)" />
+    <rect x="128" y="236" width="60" height="52" rx="10" fill="url(#seatFill)" stroke="rgba(255,255,255,0.1)" />
+    <rect x="242" y="236" width="60" height="52" rx="10" fill="rgba(212,168,83,0.14)" stroke="rgba(212,168,83,0.42)" />
+    <rect x="318" y="236" width="60" height="52" rx="10" fill="url(#seatFill)" stroke="rgba(255,255,255,0.1)" />
+
+    <!-- Row 4 -->
+    <rect x="52" y="312" width="60" height="52" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.07)" />
+    <rect x="128" y="312" width="60" height="52" rx="10" fill="url(#seatFill)" stroke="rgba(255,255,255,0.1)" />
+    <rect x="242" y="312" width="60" height="52" rx="10" fill="url(#seatFill)" stroke="rgba(255,255,255,0.1)" />
+    <rect x="318" y="312" width="60" height="52" rx="10" fill="rgba(212,168,83,0.22)" stroke="rgba(212,168,83,0.65)" />
+
+    <!-- Minimal ticket stub bar bottom -->
+    <line x1="52" y1="406" x2="378" y2="406" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 6" />
+    <rect x="52" y="424" width="110" height="8" rx="4" fill="rgba(212,168,83,0.65)" />
+    <rect x="318" y="424" width="60" height="8" rx="4" fill="rgba(255,255,255,0.16)" />
+  </g>
+
+  <!-- Sweeping Transit Route Trajectories (Right Half) -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M 650 610 C 810 610, 860 390, 1080 390 C 1220 390, 1290 280, 1410 250" stroke="url(#routeGold)" stroke-width="4" />
+    <path d="M 650 470 C 820 470, 910 580, 1140 560 C 1260 550, 1340 470, 1440 420" stroke="url(#routeSubtle)" stroke-width="2" />
+    <path d="M 730 270 C 900 220, 1010 350, 1210 310 C 1300 292, 1360 270, 1410 250" stroke="url(#routeSubtle)" stroke-width="1.6" stroke-dasharray="6 10" />
+  </g>
+
+  <!-- Route Waypoints & Golden Pulse Nodes -->
+  <g filter="url(#nodeGlow)">
+    <circle cx="650" cy="610" r="9" fill="#d4a853" />
+    <circle cx="1080" cy="390" r="11" fill="#f3d896" />
+    <circle cx="1410" cy="250" r="13" fill="#f7e2b0" />
+  </g>
+  <g fill="none" stroke="rgba(212,168,83,0.38)" stroke-width="1.5">
+    <circle cx="650" cy="610" r="24" />
+    <circle cx="1080" cy="390" r="32" />
+    <circle cx="1410" cy="250" r="42" stroke-dasharray="4 6" />
+    <circle cx="1410" cy="250" r="66" stroke="rgba(212,168,83,0.14)" />
+  </g>
+
+  <!-- Secondary stop dots -->
+  <g fill="#a4a3ad" opacity="0.65">
+    <circle cx="885" cy="512" r="4.5" />
+    <circle cx="1140" cy="560" r="5" />
+    <circle cx="730" cy="270" r="4" />
+    <circle cx="1210" cy="310" r="4.5" />
+  </g>
+
+  <!-- Subtle diagonal highlight arc -->
+  <ellipse cx="1080" cy="390" rx="340" ry="185" fill="none" stroke="rgba(255,255,255,0.04)" transform="rotate(-14 1080 390)" />
+
+  <rect width="1600" height="900" filter="url(#wwGrain)" opacity="0.55" />
+</svg>

@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <!-- Deep obsidian studio backdrop -->
+    <radialGradient id="bg" cx="52%" cy="44%" r="72%">
+      <stop offset="0%" stop-color="#1d1c20" />
+      <stop offset="50%" stop-color="#0f0f12" />
+      <stop offset="100%" stop-color="#070709" />
+    </radialGradient>
+
+    <!-- Warm studio rim key light -->
+    <radialGradient id="keyGlow" cx="62%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#d4a853" stop-opacity="0.16" />
+      <stop offset="45%" stop-color="#d4a853" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#d4a853" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Cool subtle fill light -->
+    <radialGradient id="coolGlow" cx="24%" cy="72%" r="44%">
+      <stop offset="0%" stop-color="#9ca3af" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#9ca3af" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Anodized matte-black sphere shader (hero) -->
+    <radialGradient id="sphereDark" cx="34%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#5a5a63" />
+      <stop offset="18%" stop-color="#2c2c32" />
+      <stop offset="52%" stop-color="#141418" />
+      <stop offset="84%" stop-color="#0a0a0c" />
+      <stop offset="100%" stop-color="#262119" />
+    </radialGradient>
+
+    <!-- Brushed gold rim accent sphere -->
+    <radialGradient id="sphereGold" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#f6dfaa" />
+      <stop offset="28%" stop-color="#d4a853" />
+      <stop offset="72%" stop-color="#7c5b22" />
+      <stop offset="100%" stop-color="#241908" />
+    </radialGradient>
+
+    <!-- Ground shadow -->
+    <radialGradient id="shadowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Brushed brass filament -->
+    <linearGradient id="brassLine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0d494" stop-opacity="0.88" />
+      <stop offset="50%" stop-color="#d4a853" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#8b6928" stop-opacity="0.22" />
+    </linearGradient>
+
+    <linearGradient id="silverLine" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d4d4d8" stop-opacity="0.12" />
+      <stop offset="50%" stop-color="#d4d4d8" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#d4d4d8" stop-opacity="0.08" />
+    </linearGradient>
+
+    <!-- Soft bloom -->
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="blurFar" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.2" />
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.045" />
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <!-- Base background -->
+  <rect width="1600" height="900" fill="url(#bg)" />
+  <rect width="1600" height="900" fill="url(#keyGlow)" />
+  <rect width="1600" height="900" fill="url(#coolGlow)" />
+
+  <!-- Subtle architectural concentric guide rings -->
+  <g stroke="rgba(255,255,255,0.045)" fill="none" stroke-width="1">
+    <ellipse cx="810" cy="455" rx="580" ry="300" />
+    <ellipse cx="810" cy="455" rx="410" ry="212" stroke-dasharray="3 9" />
+    <ellipse cx="810" cy="455" rx="240" ry="124" />
+  </g>
+
+  <!-- Far background defocused network nodes -->
+  <g filter="url(#blurFar)" opacity="0.52">
+    <line x1="250" y1="260" x2="540" y2="335" stroke="url(#silverLine)" stroke-width="1.2" />
+    <line x1="1290" y1="220" x2="1080" y2="345" stroke="url(#silverLine)" stroke-width="1.2" />
+    <line x1="1360" y1="620" x2="1055" y2="545" stroke="url(#silverLine)" stroke-width="1.2" />
+    <line x1="330" y1="670" x2="565" y2="565" stroke="url(#silverLine)" stroke-width="1.2" />
+    <circle cx="250" cy="260" r="24" fill="url(#sphereDark)" stroke="rgba(255,255,255,0.08)" />
+    <circle cx="1290" cy="220" r="30" fill="url(#sphereDark)" stroke="rgba(212,168,83,0.18)" />
+    <circle cx="1360" cy="620" r="20" fill="url(#sphereDark)" stroke="rgba(255,255,255,0.08)" />
+    <circle cx="330" cy="670" r="22" fill="url(#sphereDark)" stroke="rgba(255,255,255,0.08)" />
+  </g>
+
+  <!-- Midground & hero optical brass filaments -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M515 350 Q 670 300, 810 455" stroke="url(#brassLine)" stroke-width="2.4" />
+    <path d="M810 455 Q 960 320, 1110 345" stroke="url(#brassLine)" stroke-width="2.6" />
+    <path d="M810 455 Q 930 565, 1085 605" stroke="url(#brassLine)" stroke-width="2" />
+    <path d="M810 455 Q 665 555, 535 585" stroke="url(#brassLine)" stroke-width="2" />
+    <path d="M515 350 Q 790 215, 1110 345" stroke="url(#silverLine)" stroke-width="1.2" />
+    <path d="M535 585 Q 815 705, 1085 605" stroke="url(#silverLine)" stroke-width="1.2" />
+    <path d="M515 350 Q 490 470, 535 585" stroke="url(#silverLine)" stroke-width="1.1" />
+    <path d="M1110 345 Q 1140 480, 1085 605" stroke="url(#silverLine)" stroke-width="1.1" />
+  </g>
+
+  <!-- Luminous signal pulses along filaments -->
+  <g filter="url(#softGlow)">
+    <circle cx="672" cy="362" r="4.5" fill="#f3d896" />
+    <circle cx="965" cy="362" r="5" fill="#f3d896" />
+    <circle cx="944" cy="542" r="3.6" fill="#d4a853" />
+    <circle cx="680" cy="532" r="3.2" fill="#e5e4df" />
+  </g>
+
+  <!-- Ambient shadows behind spheres -->
+  <ellipse cx="810" cy="585" rx="145" ry="26" fill="url(#shadowGrad)" />
+  <ellipse cx="515" cy="432" rx="68" ry="14" fill="url(#shadowGrad)" />
+  <ellipse cx="1110" cy="434" rx="76" ry="15" fill="url(#shadowGrad)" />
+  <ellipse cx="535" cy="645" rx="48" ry="11" fill="url(#shadowGrad)" />
+  <ellipse cx="1085" cy="662" rx="52" ry="11" fill="url(#shadowGrad)" />
+
+  <!-- Secondary anodized aluminum spheres -->
+  <g>
+    <!-- Top-left node -->
+    <circle cx="515" cy="350" r="54" fill="url(#sphereDark)" stroke="rgba(212,168,83,0.28)" stroke-width="1.2" />
+    <circle cx="515" cy="350" r="54" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="0.6" />
+    <ellipse cx="497" cy="328" rx="14" ry="8" fill="rgba(255,255,255,0.16)" transform="rotate(-28 497 328)" />
+    <circle cx="515" cy="350" r="5" fill="#d4a853" opacity="0.85" />
+
+    <!-- Top-right node -->
+    <circle cx="1110" cy="345" r="62" fill="url(#sphereDark)" stroke="rgba(212,168,83,0.34)" stroke-width="1.4" />
+    <ellipse cx="1088" cy="319" rx="16" ry="9" fill="rgba(255,255,255,0.18)" transform="rotate(-28 1088 319)" />
+    <circle cx="1110" cy="345" r="14" fill="none" stroke="rgba(212,168,83,0.4)" stroke-width="1" />
+    <circle cx="1110" cy="345" r="4.5" fill="#f3d896" />
+
+    <!-- Bottom-left node -->
+    <circle cx="535" cy="585" r="38" fill="url(#sphereDark)" stroke="rgba(255,255,255,0.15)" stroke-width="1" />
+    <ellipse cx="523" cy="570" rx="10" ry="5" fill="rgba(255,255,255,0.16)" transform="rotate(-26 523 570)" />
+
+    <!-- Bottom-right node -->
+    <circle cx="1085" cy="605" r="42" fill="url(#sphereDark)" stroke="rgba(212,168,83,0.22)" stroke-width="1" />
+    <ellipse cx="1071" cy="589" rx="11" ry="6" fill="rgba(255,255,255,0.16)" transform="rotate(-26 1071 589)" />
+  </g>
+
+  <!-- Floating micro brass satellite nodes -->
+  <g>
+    <circle cx="710" cy="260" r="14" fill="url(#sphereGold)" />
+    <circle cx="932" cy="252" r="9" fill="url(#sphereGold)" opacity="0.85" />
+    <circle cx="740" cy="656" r="11" fill="url(#sphereGold)" opacity="0.8" />
+    <circle cx="998" cy="492" r="8" fill="url(#sphereGold)" />
+  </g>
+
+  <!-- Central Hero Sphere: Precision Machined Anodized Black Core + Brass Collar -->
+  <g>
+    <!-- Delicate equatorial orbit ring -->
+    <ellipse cx="810" cy="455" rx="156" ry="44" fill="none" stroke="url(#brassLine)" stroke-width="1.4" transform="rotate(-12 810 455)" opacity="0.72" />
+
+    <!-- Core sphere -->
+    <circle cx="810" cy="455" r="108" fill="url(#sphereDark)" />
+    <!-- Precision machined rim stroke -->
+    <circle cx="810" cy="455" r="108" fill="none" stroke="url(#brassLine)" stroke-width="2" />
+    <circle cx="810" cy="455" r="96" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="0.9" />
+
+    <!-- Specular studio softbox highlight -->
+    <ellipse cx="772" cy="410" rx="34" ry="18" fill="rgba(255,255,255,0.15)" transform="rotate(-30 772 410)" />
+    <!-- Warm brass bounce highlight on lower-right curve -->
+    <path d="M 852 544 A 104 104 0 0 0 906 472" fill="none" stroke="#d4a853" stroke-width="2.5" stroke-linecap="round" opacity="0.45" />
+
+    <!-- Center brass optical core -->
+    <circle cx="810" cy="455" r="18" fill="none" stroke="rgba(212,168,83,0.48)" stroke-width="1.2" />
+    <circle cx="810" cy="455" r="7" fill="url(#sphereGold)" filter="url(#softGlow)" />
+  </g>
+
+  <!-- Subtle film grain overlay -->
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.6" />
+</svg>
