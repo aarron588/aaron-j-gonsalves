@@ -54,7 +54,7 @@ window.PORTFOLIO_DATA = {
       { value: "3", label: "Awards & academic honors" }
     ],
     socials: [
-      { label: "GitHub", url: "https://github.com/" },
+      { label: "GitHub", url: "https://github.com/aarron588" },
       { label: "LinkedIn", url: "https://www.linkedin.com/in/aaron-gonsalves-8921b830a" }
     ]
   },
