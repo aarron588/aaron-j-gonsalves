@@ -34,4 +34,10 @@ A sleek, zero-build portfolio website tailored for a **Full-Stack Software Engin
 
 ## Deploy
 
-Since there is no build step, drag-and-drop this folder onto **Netlify**, **Cloudflare Pages**, **Vercel**, or push it to **GitHub Pages** to go live in seconds.
+This is a static site with no application build step. The Render Blueprint stages the site files in `dist/` and publishes that directory. To deploy it:
+
+1. Push `render.yaml` to the `main` branch on GitHub.
+2. In the [Render Dashboard](https://dashboard.render.com/), choose **New → Blueprint** and connect this repository.
+3. Render reads [`render.yaml`](render.yaml) and creates the static site. After the first deploy, pushes to `main` deploy automatically.
+
+The site can also be deployed by pointing another static host at the repository root.
