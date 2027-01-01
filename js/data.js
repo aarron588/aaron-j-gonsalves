@@ -54,8 +54,6 @@ window.PORTFOLIO_DATA = {
       { value: "3", label: "Awards & academic honors" }
     ],
     socials: [
-      { label: "Email", url: "mailto:aarongons127@gmail.com" },
-      { label: "Phone", url: "tel:+917795059137" },
       { label: "GitHub", url: "https://github.com/" },
       { label: "LinkedIn", url: "https://www.linkedin.com/in/aaron-gonsalves-8921b830a" }
     ]
