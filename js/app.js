@@ -520,18 +520,44 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. SCROLL REVEAL OBSERVER
+     7. SCROLL REVEAL OBSERVER (WITH FALLBACKS SO NOTHING STAYS HIDDEN)
   ------------------------------------------------------------------------ */
   function setupScrollReveal() {
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const targets = document.querySelectorAll(".reveal");
+    const prefersReduced =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const targets = Array.from(document.querySelectorAll(".reveal"));
 
-    if (prefersReduced || !("IntersectionObserver" in window)) {
+    function revealAll() {
       targets.forEach((el) => el.classList.add("is-visible"));
+    }
+
+    if (prefersReduced || typeof window.IntersectionObserver !== "function") {
+      revealAll();
       return;
     }
 
-    const observer = new IntersectionObserver(
+    function revealInViewport() {
+      const cutoff = window.innerHeight + 80;
+      targets.forEach((el) => {
+        if (el.classList.contains("is-visible")) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < cutoff) {
+          el.classList.add("is-visible");
+        }
+      });
+    }
+
+    // Mark above-the-fold and hero elements visible before activating opacity:0
+    targets.forEach((el) => {
+      if (el.closest(".hero")) {
+        el.classList.add("is-visible");
+      }
+    });
+    revealInViewport();
+    document.documentElement.classList.add("js-reveal");
+
+    const observer = new window.IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
@@ -540,10 +566,20 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.01, rootMargin: "0px 0px 80px 0px" }
     );
 
-    targets.forEach((el) => observer.observe(el));
+    targets.forEach((el) => {
+      if (!el.classList.contains("is-visible")) {
+        observer.observe(el);
+      }
+    });
+
+    // Scroll fallback for fast scrolls or mobile browsers
+    window.addEventListener("scroll", revealInViewport, { passive: true });
+    window.addEventListener("resize", revealInViewport, { passive: true });
+    // Safety net: guarantee all content is visible even if observer never fires
+    setTimeout(revealAll, 1500);
   }
 
   /* ------------------------------------------------------------------------
